@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Thedy - Investimentos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+  <h1>Thedy - Investimentos</h1>
+
+  <div class="container">
+    <div class="left-panel">
+      <form method="POST">
+        <label>Categoria:</label>
+        <select name="categoria" required>
+          <option value="" disabled selected hidden>Selecione uma categoria</option>
+          {% for categoria in categorias %}
+          <option value="{{ categoria }}">{{ categoria }}</option>
+          {% endfor %}
+        </select>
+
+
+        <label>Produto:</label><input name="produto" required>
+        <label>Valor (R$):</label><input name="valor" type="number" step="0.01" required>
+        <button type="submit">Salvar Aporte</button>
+      </form>
+      {% if mensagem %}
+      <p><strong>{{ mensagem }}</strong></p>
+      {% endif %}
+
+
+      {% if atrasadas %}
+      <div class="alert-box">
+        <strong>⚠️ Você ainda não atingiu a meta semanal em:</strong>
+        <ul>
+          {% for item in atrasadas %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <div class="right-panel">
+      <div class="section-title">Últimos Aportes</div>
+      <ul>
+        {% for item in carteira %}
+        <li>{{ item[1] }} - {{ item[3] }}: R$ {{ item[4] }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="section-title">Resumo por Categoria</div>
+      <ul>
+        {% for item in resumo %}
+        <li>{{ item[0] }}: R$ {{ item[1] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+.env
+*.db
+log_agente_email.txt
+
+#ambiente virtual
+.venv/
+__pycache__/
+*.pyc
+
+# sistema e editores
+*.swp
+*.swo
+.DS_Store
+*.log
